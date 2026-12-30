@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F7F5F0;
+    color: #1F2421;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-forest-800 px-5 py-2.5 text-sm font-medium text-ivory-50 transition-colors duration-200 hover:bg-forest-700 active:bg-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-800/30 focus:ring-offset-2 focus:ring-offset-ivory-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-forest-800/20 bg-white px-5 py-2.5 text-sm font-medium text-forest-800 transition-colors duration-200 hover:border-forest-800/40 hover:bg-sage-50 active:bg-sage-100 focus:outline-none focus:ring-2 focus:ring-forest-800/20 focus:ring-offset-2 focus:ring-offset-ivory-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-subtle {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg bg-sage-100 px-4 py-2 text-sm font-medium text-forest-800 transition-colors duration-200 hover:bg-sage-200 active:bg-sage-300/60 focus:outline-none focus:ring-2 focus:ring-forest-800/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger-outline {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-petal-300 bg-white px-4 py-2 text-sm font-medium text-petal-500 transition-colors duration-200 hover:bg-petal-50 focus:outline-none focus:ring-2 focus:ring-petal-400/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* 16px on mobile prevents iOS Safari auto-zoom on focus; crisp 14px on sm+ */
+  .input-field {
+    @apply w-full rounded-lg border border-ivory-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-charcoal-900 placeholder:text-charcoal-400 transition-colors duration-150 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-600/15 disabled:bg-ivory-100 disabled:text-charcoal-500;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-charcoal-500;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-ivory-300/90 bg-white shadow-card;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal pill/tab rails on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area padding helper for phones with home indicator */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle fade-in animation */
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: softFadeIn 0.35s ease-out both;
+}
+
+/* Custom restrained scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F0ECE3;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5D0C8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #96ABA0;
+}
